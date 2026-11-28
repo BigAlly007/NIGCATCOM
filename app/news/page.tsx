@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { news } from "@/content/home";
+import { publishedNews } from "@/lib/publish";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PageHero } from "@/components/layout/PageHero";
@@ -20,7 +20,7 @@ export default function NewsPage() {
         <section aria-label="All news" className="bg-card py-20 lg:py-28">
           <Container>
             <ul data-reveal-stagger className="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
-              {sortNews(news).map((post) => (
+              {sortNews(publishedNews).map((post) => (
                 <li key={post.slug}>
                   <NewsCard post={post} />
                 </li>

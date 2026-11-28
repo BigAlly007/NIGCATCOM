@@ -3,6 +3,7 @@ import { footerColumns, names, requestPresentation, secretariat, site } from "@/
 import { Container } from "@/components/ui/Container";
 import { PendingMark } from "@/components/ui/PendingMark";
 import { TextLink } from "@/components/ui/TextLink";
+import { isLive } from "@/lib/publish";
 import { Logo } from "./Header";
 
 /** Footer from the "Portfolio Single" template: dark band, logo with description
@@ -12,7 +13,7 @@ export function Footer() {
   const contact = [
     { label: "Email", value: secretariat.email, href: secretariat.email && `mailto:${secretariat.email}` },
     { label: "Phone", value: secretariat.phone, href: secretariat.phone && `tel:${secretariat.phone.replace(/\s/g, "")}` },
-  ];
+  ].filter((item) => item.value !== null || !isLive);
 
   return (
     <footer data-tone="dark" className="border-t border-white/10 bg-forest text-white">

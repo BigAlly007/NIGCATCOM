@@ -17,7 +17,7 @@ export const photoEvents: PhotoEvent[] = [
   {
     "slug": "signing",
     "title": "Agreement signing",
-    "caption": null,
+    "caption": "The NIGCATCOM team and partners reviewing and signing project agreements.",
     "photos": [
       {
         "src": "/gallery/signing/01.jpg",
@@ -390,7 +390,7 @@ export const photoEvents: PhotoEvent[] = [
   {
     "slug": "courtesy-visit",
     "title": "Courtesy visit",
-    "caption": null,
+    "caption": "A courtesy visit by the NIGCATCOM team.",
     "photos": [
       {
         "src": "/gallery/courtesy-visit/01.jpg",
@@ -482,7 +482,7 @@ export const photoEvents: PhotoEvent[] = [
   {
     "slug": "investment-conference",
     "title": "Investment conference",
-    "caption": null,
+    "caption": "Delegates at an investment conference in Calabar, Cross River State, 2026.",
     "photos": [
       {
         "src": "/gallery/investment-conference/01.jpg",

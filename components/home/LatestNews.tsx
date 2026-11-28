@@ -6,6 +6,7 @@ import { TextLink } from "@/components/ui/TextLink";
 
 export function LatestNews({ posts }: { posts: NewsPost[] }) {
   const latest = sortNews(posts).slice(0, 3);
+  if (latest.length === 0) return null;
 
   return (
     <section aria-labelledby="news-heading" className="bg-card py-24 lg:py-[14rem]">

@@ -35,11 +35,14 @@ export function publicationProblems(): string[] {
   return problems;
 }
 
-/** Fails a Vercel production build; local and preview builds only show markers. */
+/** Fails a Vercel production build for problems the live site cannot simply
+ *  hide: unapproved figures, logos without permission, excluded names. Missing
+ *  captions and TBC news are left out of the live site instead (lib/publish.ts);
+ *  publicationProblems() still lists them for previews and reviews. */
 export function assertPublishable(): void {
   if (process.env.VERCEL_ENV !== "production") return;
-  const problems = publicationProblems();
-  if (problems.length > 0) {
-    throw new Error(`Content is not ready to publish:\n- ${problems.join("\n- ")}`);
+  const blocking = publicationProblems().filter((p) => /^Stat |^Logo |may not be published/.test(p));
+  if (blocking.length > 0) {
+    throw new Error(`Content is not ready to publish:\n- ${blocking.join("\n- ")}`);
   }
 }

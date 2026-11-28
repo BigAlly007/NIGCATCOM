@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { news } from "@/content/home";
+import { publishedNews as news, showDate } from "@/lib/publish";
 import { names } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { Footer } from "@/components/layout/Footer";
@@ -65,12 +65,14 @@ export default async function NewsPostPage({ params }: PageProps<"/news/[slug]">
                 <dt className="text-[1rem] font-medium text-muted">Published by</dt>
                 <dd className="mt-2 text-[1.35rem] font-medium text-ink">{names.company}</dd>
               </div>
-              <div className="sm:text-center">
-                <dt className="text-[1rem] font-medium text-muted">Date</dt>
-                <dd className="mt-2 text-[1.35rem] font-medium text-ink">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                </dd>
-              </div>
+              {showDate(post) && (
+                <div className="sm:text-center">
+                  <dt className="text-[1rem] font-medium text-muted">Date</dt>
+                  <dd className="mt-2 text-[1.35rem] font-medium text-ink">
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  </dd>
+                </div>
+              )}
               <div className="sm:text-right">
                 <dt className="text-[1rem] font-medium text-muted">Category</dt>
                 <dd className="mt-2 text-[1.35rem] font-medium text-ink">{post.category}</dd>

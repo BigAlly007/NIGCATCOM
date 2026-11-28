@@ -1,4 +1,3 @@
-import { news } from "@/content/home";
 import { partners } from "@/content/partners";
 import { headlineStats, impactStats } from "@/content/stats";
 import { About } from "@/components/home/About";
@@ -15,6 +14,7 @@ import { Projects } from "@/components/home/Projects";
 import { Results } from "@/components/home/Results";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { publishedNews } from "@/lib/publish";
 
 export default function Home() {
   return (
@@ -30,7 +30,7 @@ export default function Home() {
         <Partners partners={partners} />
         <Management />
         <Impact stats={impactStats} />
-        <LatestNews posts={news} />
+        <LatestNews posts={publishedNews} />
         <Gallery />
         <InvestorCta />
       </main>

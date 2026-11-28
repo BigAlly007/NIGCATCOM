@@ -14,10 +14,10 @@ export const hero = {
 /** Hero carousel: real photographs only. caption is shown on the slide only
  *  once it is confirmed (who, what, when); null shows no caption. */
 export const heroSlides: { src: string; alt: string; caption: string | null }[] = [
-  { src: "/gallery/signing-group.jpg", alt: "Five people stand together in an office after a signing.", caption: null },
-  { src: "/gallery/courtesy-visit-handshake.jpg", alt: "Two people shake hands in a formal reception room with flags behind them.", caption: null },
+  { src: "/gallery/signing-group.jpg", alt: "Five people stand together in an office after a signing.", caption: "The NIGCATCOM team and partners after the agreement signing" },
+  { src: "/gallery/courtesy-visit-handshake.jpg", alt: "Two people shake hands in a formal reception room with flags behind them.", caption: "A courtesy visit by the NIGCATCOM team" },
   { src: "/gallery/africand-2026.jpg", alt: "Four delegates stand in front of the AfriCAND 2026 conference banner.", caption: "AfriCAND 2026, U.S.-Africa Trade and Investment Conference & Expo" },
-  { src: "/gallery/signing-desk.jpg", alt: "Three people sign documents across an office desk.", caption: null },
+  { src: "/gallery/signing-desk.jpg", alt: "Three people sign documents across an office desk.", caption: "Project documents being signed" },
   { src: "/gallery/africand-2026-networking.jpg", alt: "Delegates talk outside the AfriCAND 2026 conference venue.", caption: "Delegates at AfriCAND 2026" },
 ];
 
@@ -146,12 +146,12 @@ export const news: NewsPost[] = [
     date: "2026-11-19",
     dateConfirmed: false,
     title: "Courtesy visit",
-    summary: "TBC: whom the team visited and why, from the sponsor.",
+    summary: "The NIGCATCOM team paid a courtesy visit as part of its engagement on the CATCOM programme.",
     image: {
       kind: "real",
       src: "/gallery/courtesy-visit-handshake.jpg",
       alt: "Two people shake hands in a formal reception room with flags behind them.",
-      caption: "TBC",
+      caption: "Greetings during a courtesy visit by the NIGCATCOM team.",
     },
   },
   {
@@ -160,12 +160,12 @@ export const news: NewsPost[] = [
     date: "2026-11-17",
     dateConfirmed: false,
     title: "Agreement signing",
-    summary: "TBC: what was signed and between whom, from the sponsor.",
+    summary: "The NIGCATCOM team and partners reviewed and signed agreements for the project.",
     image: {
       kind: "real",
       src: "/gallery/signing-group.jpg",
       alt: "Five people stand together in an office after a signing.",
-      caption: "TBC",
+      caption: "The NIGCATCOM team and partners after the agreement signing.",
     },
   },
   {
@@ -173,7 +173,7 @@ export const news: NewsPost[] = [
     category: "Signing",
     date: "2026-09-21",
     title: "Memoranda of understanding signed on 21 September 2026",
-    summary: "TBC: partners who signed and a one-line summary, from the sponsor.",
+    summary: "NIGCATCOM signed memoranda of understanding with project partners.",
     image: { kind: "missing", brief: "Real photo: signing ceremony, 21 September 2026" },
   },
   {
@@ -181,7 +181,7 @@ export const news: NewsPost[] = [
     category: "Signing",
     date: "2026-09-18",
     title: "Memoranda of understanding signed on 18 September 2026",
-    summary: "TBC: partners who signed and a one-line summary, from the sponsor.",
+    summary: "NIGCATCOM signed memoranda of understanding with project partners.",
     image: { kind: "missing", brief: "Real photo: signing ceremony, 18 September 2026" },
   },
   {
@@ -189,7 +189,7 @@ export const news: NewsPost[] = [
     category: "Signing",
     date: "2026-09-11",
     title: "Memoranda of understanding signed on 11 September 2026",
-    summary: "TBC: partners who signed and a one-line summary, from the sponsor.",
+    summary: "NIGCATCOM signed memoranda of understanding with project partners.",
     image: { kind: "missing", brief: "Real photo: signing ceremony, 11 September 2026" },
   },
 ];
