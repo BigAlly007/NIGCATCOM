@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Palette taken from the Cattle to Commerce crest (public/logo-crest.png);
+   layout and type from the "Home V1" Figma template. No blues or blue-greys.
+   Change values here only. */
+:root {
+  --forest: #004818; /* crest deep green: dark sections */
+  --ink: #0b2214; /* near-black green: headings and text on light */
+  --accent: #0e7a2a; /* crest mid green: rules, step numbers, figures on light */
+  --sun: #f5a300; /* crest gold: accents on dark green */
+  --ember: #e8590c; /* crest orange: end of the swoosh gradient */
+  --surface: #f6f8f3; /* page background, green-tinted off-white */
+  --card: #ffffff; /* alternate sections, cards */
+  --text: #0b2214;
+  --text-muted: #4f5d52; /* green-grey paragraphs on light */
+  --rule: #dde5da; /* dividers on light, paragraphs on dark */
+  --subtle: #b8cdbb; /* labels on dark */
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-sun: var(--sun);
+  --color-ember: var(--ember);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-rule: var(--rule);
+  --color-subtle: var(--subtle);
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --radius-card: 8px;
+  --radius-tag: 4px;
+
+  --text-display: clamp(2.5rem, 5.6vw, 4.45rem);
+  --text-display--line-height: 1.25;
+  --text-heading: clamp(2.1rem, 4vw, 3.5rem);
+  --text-heading--line-height: 1.34;
+  --text-lead: clamp(1.05rem, 1.4vw, 1.2rem);
+  --text-lead--line-height: 1.8;
+  --text-big: clamp(3rem, 4.6vw, 4.75rem);
+  --text-big--line-height: 1.05;
+  --text-stat: clamp(2.25rem, 3.4vw, 3rem);
+  --text-stat--line-height: 1.1;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 900ms var(--ease-out-soft) both;
+  --animate-draw: draw 1100ms var(--ease-out-soft) both;
+  --animate-drift: drift 28s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes drift {
+    to {
+      scale: 1.06;
+      rotate: 1.5deg;
+    }
+  }
+}
+
+/* Cow contour lines (traced from the crest) behind every section: faint dark
+   lines on light sections, faint white lines on green ones, alternating sides.
+   Sections that draw their own larger pattern carry .has-contours. */
+main > section:not(.has-contours),
+body > footer {
+  background-image: url("/contours-on-light.svg");
+  background-repeat: no-repeat;
+  background-size: 620px auto;
+  background-position: right -220px center;
+}
+main > section[data-tone="dark"]:not(.has-contours),
+body > footer[data-tone="dark"] {
+  background-image: url("/contours-on-dark.svg");
+}
+main > section:nth-of-type(even):not(.has-contours) {
+  background-position: left -260px center;
+}
+@media (min-width: 1024px) {
+  main > section:not(.has-contours),
+  body > footer {
+    background-size: 1000px auto;
+    background-position: right -280px center;
+  }
+  main > section:nth-of-type(even):not(.has-contours) {
+    background-position: left -340px center;
+  }
+}
+
+/* Hero carousel: slow zoom-out on the active photo; progress bar fill. */
+@keyframes kenburns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes fillbar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion. Scroll reveals are driven by components/motion/MotionObserver, which
+   sets data-revealed on [data-reveal] / [data-reveal-stagger] elements as they
+   enter the viewport. Hidden states apply only when JS is running (html.js), so
+   the page is fully visible without scripts, and never under reduced motion.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    transition:
+      opacity 900ms var(--ease-out-soft),
+      transform 900ms var(--ease-out-soft);
+  }
+  [data-reveal] {
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal-stagger] > * {
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal-stagger] > :nth-child(2) {
+    --i: 1;
+  }
+  [data-reveal-stagger] > :nth-child(3) {
+    --i: 2;
+  }
+  [data-reveal-stagger] > :nth-child(4) {
+    --i: 3;
+  }
+  [data-reveal-stagger] > :nth-child(5) {
+    --i: 4;
+  }
+  [data-reveal-stagger] > :nth-child(6) {
+    --i: 5;
+  }
+  [data-reveal-stagger] > :nth-child(7) {
+    --i: 6;
+  }
+  [data-reveal-stagger] > :nth-child(8) {
+    --i: 7;
+  }
+  [data-reveal-stagger] > :nth-child(n + 9) {
+    --i: 8;
+  }
+  .js [data-reveal]:not([data-revealed]),
+  .js [data-reveal-stagger]:not([data-revealed]) > * {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  /* Accent rules above headings draw in from the left. */
+  .reveal-line {
+    transform-origin: left;
+    transition: transform 1100ms var(--ease-out-soft) 150ms;
+  }
+  .js [data-reveal]:not([data-revealed]) .reveal-line {
+    transform: scaleX(0);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--surface);
+    color: var(--text);
+    font-size: 17px;
+    scroll-padding-top: 8.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
