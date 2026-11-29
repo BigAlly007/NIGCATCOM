@@ -53,10 +53,10 @@ export default async function NewsPostPage({ params }: PageProps<"/news/[slug]">
         <div className="bg-surface pb-24 lg:pb-[160px]">
           {hasPhoto && post.image.kind !== "missing" && (
             <Container className="relative -mt-36 lg:-mt-[260px]">
-              <div data-parallax className="relative aspect-[16/9] overflow-hidden rounded-card bg-rule">
-                <div data-parallax-inner className="absolute inset-0">
-                  <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1300px) 1220px, 100vw" className="object-cover" />
-                </div>
+              {/* Shown at the photo's own 3:2 shape, anchored to the top and without
+                  parallax zoom, so people's heads are never cropped. */}
+              <div className="relative mx-auto aspect-[3/2] max-h-[80vh] overflow-hidden rounded-card bg-rule">
+                <Image src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1300px) 1220px, 100vw" className="object-cover object-top" />
               </div>
             </Container>
           )}

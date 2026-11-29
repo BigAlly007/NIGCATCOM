@@ -121,8 +121,8 @@ function setup(mm: gsap.MatchMedia) {
       if (!inner) return;
       gsap.fromTo(
         inner,
-        { yPercent: -7, scale: 1.16 },
-        { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: true } },
+        { yPercent: -3.5, scale: 1.08 },
+        { yPercent: 3.5, scale: 1.08, ease: "none", scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: true } },
       );
     });
 
