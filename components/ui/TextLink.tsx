@@ -17,6 +17,7 @@ export function TextLink({
   return (
     <Link
       href={href}
+      data-magnetic
       className={`group inline-flex min-h-11 items-center gap-3 border-b-2 pb-2 font-bold transition-colors ${colour} ${
         size === "lg" ? "text-[1.15rem] sm:text-[1.3rem]" : "text-[1rem]"
       }`}

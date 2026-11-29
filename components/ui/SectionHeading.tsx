@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Words } from "@/components/motion/Words";
 
 /** The template's heading: short accent rule above a large heading.
  *  Crest-green rule; the brighter green on dark sections. */
@@ -14,10 +15,10 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div data-reveal className={className}>
-      <span aria-hidden className={`reveal-line block h-0.5 w-32 ${tone === "dark" ? "bg-sun" : "bg-accent"}`} />
-      <h2 id={id} className={`mt-8 max-w-[18ch] text-heading tracking-[-0.01em] ${tone === "dark" ? "text-white" : ""}`}>
-        {children}
+    <div className={className}>
+      <span data-line aria-hidden className={`block h-0.5 w-32 ${tone === "dark" ? "bg-sun" : "bg-accent"}`} />
+      <h2 id={id} data-split className={`mt-8 max-w-[18ch] text-heading tracking-[-0.01em] ${tone === "dark" ? "text-white" : ""}`}>
+        <Words>{children}</Words>
       </h2>
     </div>
   );

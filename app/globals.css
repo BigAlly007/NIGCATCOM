@@ -99,6 +99,36 @@ main > section:nth-of-type(even):not(.has-contours) {
   }
 }
 
+/* Partner marquee: the list is rendered twice and slides by half its width. */
+.marquee {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: marquee 70s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+[data-marquee]:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+  .marquee-dup {
+    display: none;
+  }
+}
+
 /* Hero carousel: slow zoom-out on the active photo; progress bar fill. */
 @keyframes kenburns {
   from {
@@ -164,6 +194,12 @@ main > section:nth-of-type(even):not(.has-contours) {
   .js [data-reveal-stagger]:not([data-revealed]) > * {
     opacity: 0;
     transform: translateY(28px);
+  }
+
+  /* Split-text headings stay hidden until the motion engine has split them
+     (no flash of unanimated text); the failsafe in layout.tsx reveals them. */
+  .js:not(.motion-ready):not(.motion-off) [data-split] {
+    visibility: hidden;
   }
 
   /* Accent rules above headings draw in from the left. */

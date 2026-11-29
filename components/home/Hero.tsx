@@ -2,6 +2,7 @@ import { hero, heroSlides } from "@/content/home";
 import { requestPresentation } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { HeroSlides } from "./HeroSlides";
+import { Words } from "@/components/motion/Words";
 import { TextLink } from "@/components/ui/TextLink";
 
 /** Photo-carousel hero. The previous contour-pattern version is kept in
@@ -13,11 +14,11 @@ export function Hero() {
 
       <Container>
         {/* Headline, line and links rise in sequence; the underline then draws in. */}
-        <div className="max-w-[1074px]">
-          <h1 id="hero-heading" className="animate-rise text-display tracking-[-0.01em] text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]">
-            {hero.headline}{" "}
+        <div data-hero-out className="max-w-[1074px]">
+          <h1 id="hero-heading" data-split className="text-display tracking-[-0.01em] text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.35)]">
+            <Words>{hero.headline}</Words>{" "}
             <span className="relative inline-block whitespace-nowrap">
-              {hero.headlineEmphasis}
+              <Words>{hero.headlineEmphasis}</Words>
               <span aria-hidden className="absolute inset-x-0 -bottom-1 h-[3px] origin-left animate-draw bg-gradient-to-r from-accent via-sun to-ember [animation-delay:650ms]" />
             </span>
           </h1>
