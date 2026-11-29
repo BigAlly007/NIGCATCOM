@@ -10,7 +10,12 @@ export function Chain() {
       <Container>
         <SplitIntro id="chain-heading" heading={chainIntro.heading} body={chainIntro.body} />
 
-        <ol data-reveal-stagger className="mt-16 border-t border-rule lg:mt-24">
+        <div className="relative mt-16 lg:mt-24">
+          {/* Fills as you scroll through the stages. */}
+          <div aria-hidden className="absolute top-0 bottom-0 -left-4 w-px bg-rule sm:-left-6 lg:-left-10">
+            <span data-progress className="block h-full w-full origin-top bg-accent" />
+          </div>
+        <ol data-reveal-stagger className="border-t border-rule">
           {chain.map((stage, i) => (
             <li key={stage.title} className="grid gap-4 border-b border-rule py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-24 lg:py-12">
               <div>
@@ -21,6 +26,7 @@ export function Chain() {
             </li>
           ))}
         </ol>
+        </div>
       </Container>
     </section>
   );

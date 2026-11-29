@@ -1,34 +1,53 @@
+import Image from "next/image";
 import { partnersIntro } from "@/content/home";
 import type { Partner } from "@/content/types";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 
-/** Homepage partner strip: names only. Each partner's role and status live on
- *  the Partners page, so the homepage stays short. */
+/** Homepage partner marquee: two rows gliding in opposite directions, each card
+ *  a logo (where approved) or the name. Pauses on hover; static and wrapped
+ *  under reduced motion (globals.css). Roles and status live on /partners. */
 export function Partners({ partners }: { partners: Partner[] }) {
-  return (
-    <section data-tone="dark" aria-labelledby="partners-heading" className="bg-forest py-20 text-white lg:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-24">
-        <div>
-          <SectionHeading id="partners-heading" tone="dark">
-            {partnersIntro.heading}
-          </SectionHeading>
-          <div className="mt-10">
-            <TextLink href="/partners" tone="dark" size="md">
-              See each partner&rsquo;s role and status
-            </TextLink>
-          </div>
-        </div>
+  const half = Math.ceil(partners.length / 2);
+  const rows = [partners.slice(0, half), partners.slice(half)];
 
-        <ul data-reveal-stagger className="flex flex-wrap content-start gap-x-3 gap-y-3 lg:pt-12">
-          {partners.map((p) => (
-            <li key={p.name} className="rounded-tag border border-white/15 px-4 py-2 text-[0.95rem] text-white/90">
-              {p.name}
-            </li>
-          ))}
-        </ul>
+  return (
+    <section data-tone="dark" aria-labelledby="partners-heading" className="overflow-hidden bg-forest py-20 text-white lg:py-28">
+      <Container className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeading id="partners-heading" tone="dark">
+          {partnersIntro.heading}
+        </SectionHeading>
+        <TextLink href="/partners" tone="dark" size="md">
+          See each partner&rsquo;s role and status
+        </TextLink>
       </Container>
+
+      <div data-marquee className="mt-14 space-y-4 lg:mt-20">
+        {rows.map((row, r) => (
+          <div key={r} className="flex overflow-hidden">
+            <ul className={`marquee ${r === 1 ? "marquee-reverse" : ""}`}>
+              {[...row, ...row].map((p, i) => (
+                <li key={`${p.name}-${i}`} aria-hidden={i >= row.length || undefined} className={i >= row.length ? "marquee-dup" : ""}>
+                  <PartnerChip partner={p} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
+  );
+}
+
+function PartnerChip({ partner }: { partner: Partner }) {
+  return (
+    <div className="mx-2 flex h-20 min-w-[200px] items-center justify-center rounded-card bg-white px-8">
+      {partner.logoApproved && partner.logo ? (
+        <Image src={partner.logo} alt={partner.name} width={180} height={48} className="h-11 w-auto max-w-[170px] object-contain" />
+      ) : (
+        <span className="text-[1rem] font-medium whitespace-nowrap text-ink">{partner.name}</span>
+      )}
+    </div>
   );
 }

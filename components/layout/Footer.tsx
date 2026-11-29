@@ -78,7 +78,21 @@ export function Footer() {
           <p>
             © {site.copyrightYear} {names.legalName}
           </p>
-          <p>{site.location}</p>
+          <p>
+            Developed and maintained by{" "}
+            <a
+              href="https://www.cyberdataautomations.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-white underline decoration-sun/60 decoration-2 underline-offset-4 transition-colors hover:text-sun hover:decoration-sun"
+            >
+              Cyberdata Automations Ltd
+              <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </Container>
     </footer>
