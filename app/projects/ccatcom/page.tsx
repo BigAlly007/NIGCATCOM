@@ -18,13 +18,17 @@ export const metadata: Metadata = {
   description: featuredProject.body,
 };
 
-// Key facts are limited to what the design guide allows in public; figures
-// awaiting sponsor approval appear only in the "At full scale" band, marked.
+// Operational facts from the CCATCOM Business Executive Summary (Nov 2026).
+// Financial terms in that document are confidential and never published here.
 const facts: Fact[] = [
-  { label: "Location", value: site.location },
-  { label: "Programme", value: `${names.programme}, promoted by ${names.legalName}` },
-  { label: "Operating partner", value: "MeatCo Namibia (heads of terms agreed)" },
-  { label: "Herd genetics", value: "Sokoto Gudali crossed with Aberdeen Angus" },
+  { label: "Industrial site", value: "AIH-SAPZ Cross River, Adiabo, Odukpani LGA, Calabar: abattoir, processing, feed mills and cold chain" },
+  { label: "Odukpani parcel", value: "1,000 ha at Ikot Ukpa, Qua Clan: feedlots and grain farmland" },
+  { label: "Akamkpa parcel", value: "2,000 ha at Mkpot 1, between the Nnem and Akpagi Rivers: irrigated fodder" },
+  { label: "Export logistics", value: "About 20 km to the Port of Calabar and 15 km to Margaret Ekpo International Airport" },
+  { label: "Programme", value: `${names.programme}, sponsored by ${names.legalName}` },
+  { label: "Operating partner", value: "MeatCo Namibia, through MeatCo Nigeria Limited (heads of terms agreed)" },
+  { label: "Herd genetics", value: "Sokoto Gudali crossed with Aberdeen Angus, through World Wide Sires" },
+  { label: "Timeline", value: "First domestic off-take in month 15 and first export sale in month 33 after financial close" },
   { label: "Stage", value: "Planned; raising finance" },
 ];
 

@@ -8,7 +8,7 @@ export const hero = {
   /** Underlined in the hero, as the template underlines its last phrase. */
   headlineEmphasis: "export standard.",
   supporting:
-    "NIGCATCOM is developing integrated cattle-to-commerce projects, starting at Kwa Falls in Cross River State.",
+    "NIGCATCOM is developing integrated cattle-to-commerce projects, starting with the Cross River Cattle to Commerce project in Calabar, Cross River State.",
 };
 
 /** Hero carousel: real photographs only. caption is shown on the slide only
@@ -23,7 +23,7 @@ export const heroSlides: { src: string; alt: string; caption: string | null }[] 
 
 export const about = {
   heading: "One company, one chain from feed to packed beef.",
-  body: "NIGCATCOM Limited promotes the CATCOM programme: integrated beef value chains that run from feed crops and breeding herd to export-grade packed beef. Its first project is Cross River Cattle to Commerce (CCATCOM) at Kwa Falls, Akamkpa LGA, Cross River State.",
+  body: "NIGCATCOM Limited promotes the CATCOM programme: integrated beef value chains that run from feed crops and breeding herd to export-grade packed beef. Its first project is Cross River Cattle to Commerce (CCATCOM): a processing hub at the Agro-Industrial Hub, Cross River Special Agro-Industrial Processing Zone (AIH-SAPZ) in Calabar, with feedlots and farmland at Odukpani and Akamkpa.",
   cta: { label: "About NIGCATCOM", href: "/about" },
 };
 
@@ -50,37 +50,38 @@ export const partnersIntro = {
 export const chain: ChainStage[] = [
   {
     title: "Field",
-    partners: ["DGS (Data Agri Solution)", "Netafim"],
-    summary: "Maize, sorghum and soybean will be grown on site under supervised cultivation and precision irrigation.",
+    partners: ["DGS Agro Nigeria (DGS France)", "Netafim"],
+    summary: "Fodder will be grown on 2,000 hectares at Akamkpa, and maize, soybean and sorghum on the Odukpani farmland, under GIS and drone supervision with precision irrigation.",
     image: { kind: "missing", brief: "Stock photo: maize or sorghum field" },
   },
   {
     title: "Feed mill",
-    partners: ["Goyum Group"],
-    summary: "Harvested crops will be milled into balanced rations for the herd.",
+    partners: ["Goyum (Goyum India)"],
+    summary: "Feed, oilseed and grain mills at the AIH-SAPZ will produce a twelve-ingredient finishing ration of about 70 per cent roughage and 30 per cent concentrate.",
     image: { kind: "missing", brief: "Stock photo: feed mill or grain handling" },
   },
   {
     title: "Feedlot",
-    partners: ["Birmingham Royale", "Worldwide Sires Inc."],
-    summary: "Cattle will be finished in managed pens rather than on open range.",
+    partners: ["Birmingham Royale", "World Wide Sires"],
+    summary: "Cattle will be finished on a ninety-day bunk-line feeding cycle at Odukpani, in controlled ranching rather than open grazing.",
     image: { kind: "missing", brief: "Stock photo: cattle at a feedlot" },
   },
   {
     title: "Abattoir",
     partners: ["MeatCo Namibia", "Nicert Expert Consulting"],
-    summary: "Processing and packing are designed to meet export standards.",
+    summary: "Export-grade, dual-stream Halal slaughter and processing to the MeatCo Namibia specification, certified from commissioning.",
     image: { kind: "missing", brief: "Stock photo: meat processing hall" },
   },
   {
     title: "Cold chain",
-    summary: "Chilled and frozen beef will move to market in refrigerated transport.",
+    partners: ["1st Truckstops Limited"],
+    summary: "Blast freezing, cold stores and a refrigerated fleet will serve the Port of Calabar, Margaret Ekpo International Airport and domestic routes.",
     image: { kind: "missing", brief: "Stock photo: refrigerated truck" },
   },
   {
     title: "Traceability",
     partners: ["Megacorp Nigeria Limited (NAITS)"],
-    summary: "Each animal will be identified and tracked from the herd to the pack.",
+    summary: "Every animal will be recorded from ear tag to packed product under the national NAITS traceability system.",
     image: { kind: "missing", brief: "Stock photo: cattle ear tag or scanner" },
   },
 ];
@@ -88,7 +89,7 @@ export const chain: ChainStage[] = [
 export const featuredProject = {
   name: "Cross River Cattle to Commerce (CCATCOM)",
   stage: "Planned",
-  body: "CCATCOM will bring feed crops, the breeding herd, a feedlot and an export-grade processing plant together on one site, with MeatCo Namibia as operating partner.",
+  body: "CCATCOM will bring breeding, feedlots, fodder and feed production, export-grade processing and cold-chain logistics together across three sites in Cross River State, with MeatCo Namibia as operating partner.",
   cta: { label: "Read the project summary", href: "/projects/ccatcom" },
   map: { kind: "missing", brief: "Corridor map, redrawn from the deck in the site palette" } satisfies SiteImage,
 };
@@ -101,17 +102,17 @@ export const pillarsIntro = {
 export const pillars: FeatureCard[] = [
   {
     title: "The herd",
-    summary: "Sokoto Gudali cattle crossed with Aberdeen Angus genetics, bred for local conditions and lean yield.",
+    summary: "Sokoto Gudali dams crossed with Aberdeen Angus sires through World Wide Sires: a Nigerian commercial beef breed built on the national herd, for tropical performance and yield.",
     image: { kind: "missing", brief: "Stock photo: Sokoto Gudali or crossbred cattle" },
   },
   {
     title: "The plant",
-    summary: "An abattoir and packing plant designed to export standard, to be run with MeatCo Namibia.",
+    summary: "An abattoir and processing plant at the AIH-SAPZ, Calabar, run with MeatCo Namibia and certified from commissioning: Halal, HACCP, ISO 22000 and ISO/IEC 17025.",
     image: { kind: "missing", brief: "Stock photo: modern processing facility (not captioned as the plant)" },
   },
   {
     title: "The markets",
-    summary: "Nigeria, West and Central Africa, and the Middle East and North Africa.",
+    summary: "The Middle East and North Africa, West and Central Africa under the AfCFTA, and Nigeria's premium domestic market, served through the Port of Calabar and Margaret Ekpo International Airport.",
     image: { kind: "missing", brief: "Market map redrawn in the site palette" },
   },
 ];

@@ -7,7 +7,8 @@ export type PartnerStatus =
   | "Planned community interest in the project"
   | "Memorandum of understanding signed"
   | "Scope defined"
-  | "Financial advisor";
+  | "Financial advisor"
+  | "Project partner";
 
 export type Partner = {
   name: string;
@@ -26,7 +27,7 @@ export type Stat = {
 };
 
 /** A real photo is evidence and may carry a who/what/when caption; a stock photo
- *  must never be captioned or described as Kwa Falls, the plant or the herd. */
+ *  must never be captioned or described as the project sites, the plant or the herd. */
 export type SiteImage =
   | { kind: "real"; src: string; alt: string; caption: string }
   | { kind: "stock"; src: string; alt: string; licence: string }

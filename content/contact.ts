@@ -1,4 +1,4 @@
-import { secretariat, site } from "./site";
+import { secretariat } from "./site";
 
 export const contactIntro = {
   heading: "Get in touch",
@@ -17,7 +17,7 @@ export type EnquiryTopic = (typeof enquiryTopics)[number]["value"];
 
 export const locationsIntro = {
   heading: "Our locations",
-  body: "The secretariat works from Abuja; the first project is planned for Kwa Falls in Cross River State.",
+  body: "The secretariat works from Abuja; the first project is planned for Calabar, Odukpani and Akamkpa in Cross River State.",
 };
 
 export const locations: { name: string; label: string; address: string; email: string | null }[] = [
@@ -28,9 +28,9 @@ export const locations: { name: string; label: string; address: string; email: s
     email: secretariat.email,
   },
   {
-    name: "Kwa Falls",
-    label: "Project site (planned)",
-    address: site.location,
+    name: "Calabar",
+    label: "Industrial site (planned)",
+    address: "AIH-SAPZ Cross River, Adiabo, Odukpani LGA, Calabar, Cross River State",
     email: null,
   },
 ];

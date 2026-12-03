@@ -11,8 +11,8 @@ export const names = {
 export const site = {
   title: `${names.company}: Nigeria Cattle to Commerce`,
   description:
-    "NIGCATCOM is developing integrated cattle-to-commerce projects, starting at Kwa Falls in Cross River State.",
-  location: "Kwa Falls, Akamkpa LGA, Cross River State",
+    "NIGCATCOM is developing integrated cattle-to-commerce projects, starting with the Cross River Cattle to Commerce project in Calabar, Cross River State.",
+  location: "Calabar, Odukpani and Akamkpa, Cross River State",
   // Hard-coded rather than computed: cacheComponents forbids new Date() in prerendered output.
   copyrightYear: 2026,
 } as const;
