@@ -5,7 +5,7 @@ import type { Stat } from "./types";
 // locally and blocks a Vercel production build (lib/content-checks.ts).
 
 export const headlineStats: Stat[] = [
-  { value: "2,000 ha", label: "Site at Kwa Falls", approved: true },
+  { value: "3,130 ha", label: "Land base across three sites", approved: true },
   { value: "10,030 t", label: "Lean beef a year at full scale", approved: true },
   { value: "6", label: "Mechanised stages, zero open grazing", approved: true },
   { value: "3", label: "Market regions", approved: true },
